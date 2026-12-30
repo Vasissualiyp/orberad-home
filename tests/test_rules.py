@@ -1,7 +1,7 @@
 import pytest
 
-from actl_home.errors import HomeError
-from actl_home.rules import check_entry, clean_text, payload, public_row, slim_state, slug
+from orberad_home.errors import HomeError
+from orberad_home.rules import check_entry, clean_text, payload, public_row, slim_state, slug
 
 
 def entry(service="light.turn_on", **more):

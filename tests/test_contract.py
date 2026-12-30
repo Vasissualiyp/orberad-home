@@ -5,10 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.boot import Booted
-from agentctl_core.kernel.contrib import Policy
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad.kernel.boot import Booted
+from orberad.kernel.contrib import Policy
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
 TREE = Path(__file__).resolve().parent.parent
 
@@ -63,7 +63,7 @@ def test_the_command_page_settings_event_and_rates_are_declared() -> None:
     found = booted()
     points = found.points.items
     (command,) = [c for c in points("core.cli") if c.name == "home"]
-    assert (command.target, command.inside_agent) == ("actl_home.cli:Command", "allow")
+    assert (command.target, command.inside_agent) == ("orberad_home.cli:Command", "allow")
     (bundle,) = [a for a in points("core.assets") if a.owner == "home"]
     assert bundle.surface == "app"
     for name in (*bundle.entries, *bundle.css):
@@ -113,7 +113,7 @@ def test_a_disabled_plugin_is_not_loaded() -> None:
 
 
 def test_the_event_tells_a_browser_only_the_revision() -> None:
-    from actl_home import project_changed
+    from orberad_home import project_changed
 
     event = type("E", (), {"data": {"rev": 3, "entities": ["light.example_lamp"]}})
     assert project_changed(event) == {"rev": 3}

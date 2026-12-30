@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.errors import REFUSED_CODES, Refused
-from agentctl_core.web.http import HttpError, Request
+from orberad.kernel.errors import REFUSED_CODES, Refused
+from orberad.web.http import HttpError, Request
 
-from actl_home.errors import HomeError
-from actl_home.rules import ID_RE
+from orberad_home.errors import HomeError
+from orberad_home.rules import ID_RE
 
 DO_FIELDS = frozenset({"id", "brightness", "color_temp_kelvin", "hs_color", "via"})
 

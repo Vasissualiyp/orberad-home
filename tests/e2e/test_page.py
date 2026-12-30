@@ -13,7 +13,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, web
+from orberad.testing import browser, web
 from playwright.sync_api import expect
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,8 +24,8 @@ _POST = """async ([path, body]) => {
   const session = await (await fetch('/api/session')).json();
   const answer = await fetch(path, {
     method: 'POST',
-    headers: {'content-type': 'application/json', 'x-actl-csrf': session.csrf,
-              'x-actl-via': 'click'},
+    headers: {'content-type': 'application/json', 'x-orberad-csrf': session.csrf,
+              'x-orberad-via': 'click'},
     body: JSON.stringify(body),
   });
   return [answer.status, await answer.json()];
@@ -75,7 +75,7 @@ def running(size: str = "desktop", theme: str = "light") -> Iterator[App]:
     path = os.pathsep.join(
         filter(None, [str(ROOT / "src"), str(ROOT / "tests" / "e2e"), os.environ.get("PYTHONPATH")])
     )
-    env = {"PYTHONPATH": path, "ACTL_CONTRIB": "page_stub:CONTRIBUTOR"}
+    env = {"PYTHONPATH": path, "ORBERAD_CONTRIB": "page_stub:CONTRIBUTOR"}
     with (
         web.ServerProcess("--fixture", "--seed", "0", "--clock", "manual", env=env) as server,
         browser.browser_page("chromium", SIZES[size], theme) as page,
@@ -164,10 +164,10 @@ def test_without_setup_the_page_says_what_to_set(size: str) -> None:
         expect(card).to_contain_text("Connect Home Assistant")
         expect(card.locator("pre")).to_have_text(
             '[plugins.home]\nurl = "http://homeassistant.local:8123"\n'
-            'token_file = "~/.config/actl-home/token"',
+            'token_file = "~/.config/orberad-home/token"',
             use_inner_text=True,
         )
-        expect(card).to_contain_text("then restart agentctl-core.")
+        expect(card).to_contain_text("then restart orberad.")
         expect(app.tile("kitchen.plug")).to_be_visible()
         expect(app.page.get_by_test_id("home-error")).to_be_hidden()
         expect(app.page.locator(".home-slider-value")).to_have_text("")
@@ -180,7 +180,7 @@ def test_an_empty_catalogue_names_the_commands() -> None:
         empty = app.page.get_by_test_id("home-empty")
         expect(empty).to_contain_text("No home controls yet")
         expect(empty.locator("code")).to_have_text(
-            ["actl home discover --yes", "actl home import FILE --yes", "--yes"]
+            ["orberad home discover --yes", "orberad home import FILE --yes", "--yes"]
         )
 
 

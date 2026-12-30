@@ -5,7 +5,7 @@ import { el } from './dom.js';
 const SETUP_LINES = [
   '[plugins.home]',
   'url = "http://homeassistant.local:8123"',
-  'token_file = "~/.config/actl-home/token"',
+  'token_file = "~/.config/orberad-home/token"',
 ].join('\n');
 
 export function setupCard(setup) {
@@ -19,7 +19,7 @@ export function setupCard(setup) {
       'p',
       {},
       'Create a long-lived access token in your Home Assistant profile, save it in that file ' +
-        '(one line, readable only by you), then restart agentctl-core.',
+        '(one line, readable only by you), then restart orberad.',
     ),
     setup?.text ? el('p', { class: 'home-muted' }, setup.text) : null,
   );
@@ -32,10 +32,13 @@ export function emptyCard() {
     { class: 'home-card', 'data-testid': 'home-empty' },
     el('h2', {}, 'No home controls yet'),
     command(
-      'actl home discover --yes',
+      'orberad home discover --yes',
       '(take lights, switches, scenes and scripts from your Home Assistant),',
     ),
-    command('actl home import FILE --yes', '(a catalogue JSON file or a Stream Deck YAML file),'),
+    command(
+      'orberad home import FILE --yes',
+      '(a catalogue JSON file or a Stream Deck YAML file),',
+    ),
     el('p', {}, 'Run without ', el('code', {}, '--yes'), ' first to see what would change.'),
   );
 }

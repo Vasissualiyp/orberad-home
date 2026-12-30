@@ -3,15 +3,15 @@ import time
 
 import pytest
 
-from actl_home.errors import HomeError
-from actl_home.ha import (
+from fake_ha import FakeHA
+from orberad_home.errors import HomeError
+from orberad_home.ha import (
     HomeAssistant,
     Settings,
     read_token,
     setup_of,
     token_shared,
 )
-from fake_ha import FakeHA
 
 
 @pytest.fixture

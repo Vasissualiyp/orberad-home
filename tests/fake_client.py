@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from actl_home.errors import HomeError
+from orberad_home.errors import HomeError
 
 
 def _state(value: str, **attrs: Any) -> dict:
@@ -115,7 +115,7 @@ class FakeCatalogue:
 
     def export(self) -> dict:
         self.client.record("export")
-        return {"format": "actl-home", "version": 1, "groups": ["Küche"], "entries": []}
+        return {"format": "orberad-home", "version": 1, "groups": ["Küche"], "entries": []}
 
 
 class FakeClient:

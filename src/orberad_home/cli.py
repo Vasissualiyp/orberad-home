@@ -1,4 +1,4 @@
-"""`actl home`: list, press and manage the home controls.
+"""`orberad home`: list, press and manage the home controls.
 
 Anything that presses a control or changes the catalogue is refused inside an agent; pressing
 and importing also need `--yes`.
@@ -12,13 +12,13 @@ import sys
 from pathlib import Path
 from typing import Any, TextIO
 
-from agentctl_core.agents import rails
-from agentctl_core.cli import output
-from agentctl_core.kernel.errors import Refused
+from orberad.agents import rails
+from orberad.cli import output
+from orberad.kernel.errors import Refused
 
-from actl_home import clitext, importers
-from actl_home.errors import HomeError
-from actl_home.ha import NOT_CONFIGURED
+from orberad_home import clitext, importers
+from orberad_home.errors import HomeError
+from orberad_home.ha import NOT_CONFIGURED
 
 CHANGES = frozenset({"do", "import", "discover", "remove", "hide", "edit"})
 
@@ -89,7 +89,7 @@ def _refuse_agents(action: str) -> None:
     if action == "do":
         text = "home controls are pressed by a person, not from inside an agent"
     else:
-        text = f"an agent cannot run `actl home {action}`; ask the person"
+        text = f"an agent cannot run `orberad home {action}`; ask the person"
     raise Refused("inside_agent", text)
 
 

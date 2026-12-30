@@ -1,4 +1,4 @@
-"""The Home plugin of agentctl-core: the buttons of your Home Assistant.
+"""The Home plugin of orberad: the buttons of your Home Assistant.
 
 `register` only declares things. It also runs in trial boots and in every command, so it writes
 nothing, starts nothing and reaches nothing.
@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     AssetBundle,
     CliCommand,
     Policy,
@@ -19,7 +19,7 @@ from agentctl_core.kernel.contrib import (
     SseEvent,
     Worker,
 )
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.lazy import lazy
 
 __version__ = "0.1.0"
 
@@ -70,7 +70,7 @@ def project_changed(event: Any) -> dict[str, int] | None:
 def _routes() -> tuple[Route, ...]:
     read = Policy(role="owner", rate="home-read", own_rate=True)
     press = Policy(role="owner", human=True, rate="home", max_body=4096)
-    handler = "actl_home.routes:"
+    handler = "orberad_home.routes:"
     return (
         Route("GET", "/api/x/home/", lazy(handler + "listing"), read),
         Route("GET", "/api/x/home/states", lazy(handler + "states"), read),
@@ -85,8 +85,8 @@ class Contributor:
     optional: tuple[str, ...] = ()
 
     def register(self, api: Any) -> None:
-        from actl_home.client import HomeClient
-        from actl_home.ha import Settings
+        from orberad_home.client import HomeClient
+        from orberad_home.ha import Settings
 
         client = HomeClient(
             settings=api.settings,
@@ -105,7 +105,7 @@ class Contributor:
         command = CliCommand(
             "home",
             "home controls: lights, switches, scenes and scripts of your Home Assistant",
-            "actl_home.cli:Command",
+            "orberad_home.cli:Command",
             inside_agent="allow",
         )
         add("core.cli", command)

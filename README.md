@@ -1,6 +1,6 @@
-# actl-home
+# orberad-home
 
-A plugin of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core): press your Home Assistant lights, switches,
+A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): press your Home Assistant lights, switches,
 scenes, scripts, automations and REST commands from a page and from the command line, and see their live states.
 
 ![The Home page: tiles by room with their states, and a brightness slider](docs/screenshots/page.png)
@@ -11,56 +11,56 @@ scenes, scripts, automations and REST commands from a page and from the command 
   entry of it.
 - A page **Home**: tiles by group, a brightness slider for each dimmable light, states that follow changes made
   elsewhere. Sensors only show a state.
-- The command `actl home`: list, show, press, and keep the catalogue.
+- The command `orberad home`: list, show, press, and keep the catalogue.
 - It imports from Home Assistant, from a JSON file, or from a Stream Deck YAML file.
 
 ## What you need
 
-- agentctl-core 1.13 or newer (below 2).
-- Home Assistant, reachable from the computer that runs agentctl-core, and a long-lived access token of it.
+- Orberad 1.13 or newer (below 2).
+- Home Assistant, reachable from the computer that runs Orberad, and a long-lived access token of it.
 - Optional: PyYAML, only to import a Stream Deck YAML file.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad).
 2. Add the plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-home
+   orberad plugin add https://github.com/Vasissualiyp/orberad-home
    ```
 
 3. In your Home Assistant profile, create a long-lived access token. Save it in a file, one line, readable only by you:
-   `chmod 600 ~/.config/actl-home/token`
-4. Add to `~/.config/agentctl-core/config.toml`:
+   `chmod 600 ~/.config/orberad-home/token`
+4. Add to `~/.config/orberad/config.toml`:
 
    ```toml
    [plugins.home]
    url = "http://homeassistant.local:8123"
-   token_file = "~/.config/actl-home/token"
+   token_file = "~/.config/orberad-home/token"
    ```
 
-5. Run `actl web restart`.
-6. In a terminal, `actl home status` says what is missing and whether Home Assistant answers. Then fill the catalogue
+5. Run `orberad web restart`.
+6. In a terminal, `orberad home status` says what is missing and whether Home Assistant answers. Then fill the catalogue
    (below).
 
-**From a checkout** instead of `actl plugin add`, name the directory in `config.toml`, then restart:
+**From a checkout** instead of `orberad plugin add`, name the directory in `config.toml`, then restart:
 
 ```toml
 [plugins]
-paths = ["/home/alice/src/actl-home"]
+paths = ["/home/alice/src/orberad-home"]
 ```
 
 **Update, switch off, remove:**
 
 ```sh
-actl plugin update home
-actl plugin disable home       # and: actl plugin enable home
-actl plugin remove home        # keeps its settings and state; --purge deletes them
-actl web restart                # after any of these
+orberad plugin update home
+orberad plugin disable home       # and: orberad plugin enable home
+orberad plugin remove home        # keeps its settings and state; --purge deletes them
+orberad web restart                # after any of these
 ```
 
 A directory named in `paths` cannot be removed with `remove`: take it out of the file. See
-[Plugins](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+[Plugins](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -70,12 +70,12 @@ Every command below that changes the catalogue from a file or from Home Assistan
 it would do. It writes only with `--yes`.
 
 ```sh
-actl home discover                        # lights, switches, scenes and scripts
-actl home discover --domains light,sensor --yes
-actl home import catalogue.json --yes
-actl home import deck.yaml --skip-page Settings --yes
-actl home export -o catalogue.json
-actl home import catalogue.json --replace --yes
+orberad home discover                        # lights, switches, scenes and scripts
+orberad home discover --domains light,sensor --yes
+orberad home import catalogue.json --yes
+orberad home import deck.yaml --skip-page Settings --yes
+orberad home export -o catalogue.json
+orberad home import catalogue.json --replace --yes
 ```
 
 `discover` also takes `input_boolean`, `automation`, `sensor` and `binary_sensor`.
@@ -119,20 +119,20 @@ JSON first.
 Small changes:
 
 ```sh
-actl home edit living-room.lamp --label "Big lamp" --group Kitchen
-actl home hide kitchen.temperature        # kept, but not shown and not pressable
-actl home hide kitchen.temperature --off
-actl home remove kitchen.temperature
+orberad home edit living-room.lamp --label "Big lamp" --group Kitchen
+orberad home hide kitchen.temperature        # kept, but not shown and not pressable
+orberad home hide kitchen.temperature --off
+orberad home remove kitchen.temperature
 ```
 
 ```sh
-actl home                                 # the list, with states
-actl home show living-room.lamp
-actl home state living-room.lamp
-actl home do living-room.lamp --yes
-actl home do living-room.lamp --brightness 120 --yes
-actl home ls --all                        # hidden entries too
-actl home status                          # settings and connection
+orberad home                                 # the list, with states
+orberad home show living-room.lamp
+orberad home state living-room.lamp
+orberad home do living-room.lamp --yes
+orberad home do living-room.lamp --brightness 120 --yes
+orberad home ls --all                        # hidden entries too
+orberad home status                          # settings and connection
 ```
 
 `do` also takes `--color-temp K`, `--hue H` and `--saturation S`, where the entry allows them. `export -o` needs `--force`
@@ -163,14 +163,14 @@ them. The other two can also be changed on the Settings page; restart to apply.
   caller may add (brightness, colour temperature, hue and saturation) are those the entry allows,
   each range-checked.
 - **People press, agents do not.** The page needs an owner device and a real click or key press.
-  `actl home do` needs `--yes`, and it and every change of the catalogue are refused inside an agent.
+  `orberad home do` needs `--yes`, and it and every change of the catalogue are refused inside an agent.
   The plugin adds no agent tool. Presses are limited to 30 a minute for each device.
 - **The token** is never stored by the plugin, logged or shown. No proxy from the environment is used
   and no redirect is followed, so it goes only to the address you set. Over plain `http://` it
   travels unencrypted: use that only on a network you trust.
 - **The audit line** of a press on the web holds the entry id, the entity and the outcome, never the
   values or the token.
-- **The catalogue** holds entity names of your home. It stays in agentctl-core's state directory,
+- **The catalogue** holds entity names of your home. It stays in Orberad's state directory,
   in the plugin's own `catalogue.json`, readable only by you.
 
 ## Limits / not verified yet
@@ -198,14 +198,14 @@ noticed the change; browsers get `x.home.changed` with `{"rev": int}` only.
 
 ## Development
 
-In a clone, with a Python environment that has agentctl-core and its development tools
-(`pip install -e '../agentctl-core[dev]' pyyaml`; without PyYAML the Stream Deck tests are skipped):
+In a clone, with a Python environment that has Orberad and its development tools
+(`pip install -e '../orberad[dev]' pyyaml`; without PyYAML the Stream Deck tests are skipped):
 
 ```sh
 python -m pytest                  # everything, with a made-up Home Assistant
 scripts/check fast                # lint, Python tests, JavaScript tests
 scripts/check e2e                 # the browser tests
-actl plugin check .
+orberad plugin check .
 ```
 
 `PYTHON` names another interpreter for `scripts/check`. The JavaScript tools are installed by

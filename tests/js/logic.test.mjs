@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as logic from '../../src/actl_home/static/logic.js';
+import * as logic from '../../src/orberad_home/static/logic.js';
 
 const state = (value, attrs = {}) => ({ state: value, attrs, changed: null });
 const row = (id, over = {}) => ({

@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
 
-from actl_home.errors import HomeError
+from orberad_home.errors import HomeError
 
 STATE_TTL = 10.0
 MAX_ANSWER = 8 * 1024 * 1024

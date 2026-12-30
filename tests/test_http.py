@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins, web
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins, web
 
 from fake_ha import EXAMPLE, FakeHA
 
@@ -23,10 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def environment(**more: str) -> dict[str, str]:
-    return {**os.environ, "ACTL_LOG": "debug", **more}
+    return {**os.environ, "ORBERAD_LOG": "debug", **more}
 
 
-def actl(*argv: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+def orberad(*argv: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
     """The command line as a person types it, even when the tests run inside an agent."""
     return subprocess.run(
         [sys.executable, "-P", "-c", web.PERSON, *argv],
@@ -73,7 +73,7 @@ def running(tmp_path: Path, fake: FakeHA, *, configured: bool = True) -> Iterato
         paths.config_file.write_text("[plugins.home]\n" + settings)
         catalogue = tmp_path / "example.json"
         catalogue.write_text(json.dumps(EXAMPLE))
-        done = actl("home", "import", str(catalogue), "--yes")
+        done = orberad("home", "import", str(catalogue), "--yes")
         assert done.returncode == 0, done.stdout + done.stderr
     with web.ServerProcess(env=environment()) as server:
         yield Home(fake, server, web.pair(server.url, server.pair_link), [])
@@ -229,14 +229,14 @@ def _data_of(stream: Any, event: bytes) -> dict[str, Any]:
 
 def test_the_command_presses_for_a_person_only(tmp_path: Path, fake: FakeHA) -> None:
     with running(tmp_path, fake):
-        inside = actl(
+        inside = orberad(
             "home", "do", "kitchen.plug", "--yes", "--json",
-            env=environment(ACTL_AGENT="claude-0a1b2c3d4e5f"),
+            env=environment(ORBERAD_AGENT="claude-0a1b2c3d4e5f"),
         )  # fmt: skip
         assert inside.returncode == 3, inside.stdout + inside.stderr
         assert json.loads(inside.stderr.splitlines()[-1])["code"] == "inside_agent"
         assert fake.calls == []
-        person = actl("home", "do", "kitchen.plug", "--yes")
+        person = orberad("home", "do", "kitchen.plug", "--yes")
         assert person.returncode == 0, person.stdout + person.stderr
         assert [call["service"] for call in fake.calls] == ["toggle"]
         assert fake.token not in person.stdout + person.stderr

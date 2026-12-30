@@ -6,12 +6,12 @@ import logging
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from agentctl_core.kernel import log
-from agentctl_core.kernel.errors import Conflict
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel import log
+from orberad.kernel.errors import Conflict
+from orberad.kernel.store import JsonStore
 
-from actl_home.errors import HomeError
-from actl_home.rules import (
+from orberad_home.errors import HomeError
+from orberad_home.rules import (
     DROPPED_FIELDS,
     MAX_ENTRIES,
     MAX_GROUPS,
@@ -21,7 +21,7 @@ from actl_home.rules import (
     upgrade_colour_button,
 )
 
-EXPORT_FORMAT = "actl-home"
+EXPORT_FORMAT = "orberad-home"
 CHANGED = "the catalogue changed meanwhile: run the command again"
 
 

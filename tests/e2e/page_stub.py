@@ -5,11 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.bus import Event
-from agentctl_core.kernel.contrib import AssetBundle, Policy, Route, SseEvent
-from agentctl_core.web.http import HttpError, Request
+from orberad.kernel.bus import Event
+from orberad.kernel.contrib import AssetBundle, Policy, Route, SseEvent
+from orberad.web.http import HttpError, Request
 
-STATIC = Path(__file__).resolve().parents[2] / "src" / "actl_home" / "static"
+STATIC = Path(__file__).resolve().parents[2] / "src" / "orberad_home" / "static"
 GROUPS = ["Living room", "Kitchen", "Scenes", "Sensors"]
 ALL = {"brightness": [1, 255], "color_temp_kelvin": [2000, 6500], "hs_color": True}
 

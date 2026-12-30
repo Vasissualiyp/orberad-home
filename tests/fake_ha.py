@@ -56,7 +56,7 @@ _BRIGHT = [1, 255]
 _WARMTH = [2000, 6500]
 
 EXAMPLE: dict = {
-    "format": "actl-home",
+    "format": "orberad-home",
     "version": 1,
     "groups": ["Living room", "Kitchen", "Scenes", "Sensors"],
     "entries": [

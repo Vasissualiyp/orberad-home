@@ -1,13 +1,13 @@
 import json
 
 import pytest
-from agentctl_core.kernel.errors import Conflict
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.errors import Conflict
+from orberad.kernel.store import JsonStore
 
-from actl_home.catalogue import Catalogue
-from actl_home.errors import HomeError
-from actl_home.importers import from_json
 from fake_ha import EXAMPLE
+from orberad_home.catalogue import Catalogue
+from orberad_home.errors import HomeError
+from orberad_home.importers import from_json
 
 
 @pytest.fixture
@@ -147,7 +147,7 @@ def test_export_round_trip(catalogue, tmp_path):
     load(catalogue, EXAMPLE)
     catalogue.hide(["kitchen.plug"])
     exported = json.loads(json.dumps(catalogue.export()))
-    assert exported["format"] == "actl-home" and exported["version"] == 1
+    assert exported["format"] == "orberad-home" and exported["version"] == 1
     other = Catalogue(JsonStore(tmp_path / "other.json"))
     load(other, exported, replace=True)
     assert other.export() == exported

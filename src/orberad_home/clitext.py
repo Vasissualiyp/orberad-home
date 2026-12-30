@@ -1,4 +1,4 @@
-"""The text the `actl home` command prints. Pure: data in, lines out.
+"""The text the `orberad home` command prints. Pure: data in, lines out.
 
 Labels, states and file contents come from files and from Home Assistant, so every line is
 cleaned of control characters before it reaches a terminal.
@@ -6,7 +6,7 @@ cleaned of control characters before it reaches a terminal.
 
 from __future__ import annotations
 
-from agentctl_core.cli.output import clean, fit, pad
+from orberad.cli.output import clean, fit, pad
 
 MAX_IDS = 20
 LABEL_WIDTH = 24
@@ -62,7 +62,7 @@ def listing_lines(listing: dict) -> list[str]:
         lines.append(f"(no live states: {clean(str(listing['error']))})")
     rows = listing["entries"]
     if not rows:
-        lines.append("no home controls yet: see `actl home discover` and `actl home import`")
+        lines.append("no home controls yet: see `orberad home discover` and `orberad home import`")
         return lines
     width = max(len(row["id"]) for row in rows)
     # Hidden entries may belong to a group that the listing does not name.

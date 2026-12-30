@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from agentctl_core.kernel.errors import ActlError
+from orberad.kernel.errors import OrberadError
 
 CODES: dict[str, tuple[int, int]] = {  # code -> (HTTP status, CLI exit)
     "not_configured": (503, 2),
@@ -19,7 +19,7 @@ CODES: dict[str, tuple[int, int]] = {  # code -> (HTTP status, CLI exit)
 }
 
 
-class HomeError(ActlError):
+class HomeError(OrberadError):
     """A refusal or a Home Assistant problem with a fixed text.
 
     It never carries the token, the URL or text that came from upstream.

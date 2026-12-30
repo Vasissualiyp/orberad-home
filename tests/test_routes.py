@@ -4,14 +4,14 @@ import json
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.types import Actor
-from agentctl_core.testing.web import fake_context
-from agentctl_core.web.http import HttpError, Request
+from orberad.kernel.errors import Refused
+from orberad.model.types import Actor
+from orberad.testing.web import fake_context
+from orberad.web.http import HttpError, Request
 
-from actl_home import routes
-from actl_home.errors import CODES, HomeError
 from fake_client import FakeClient
+from orberad_home import routes
+from orberad_home.errors import CODES, HomeError
 
 PERSON = Actor("web", human=True, via="click")
 

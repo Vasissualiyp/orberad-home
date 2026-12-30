@@ -10,8 +10,8 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import browser, plugins, web
+from orberad.kernel.paths import Paths
+from orberad.testing import browser, plugins, web
 from playwright.sync_api import expect
 
 from fake_ha import EXAMPLE, FakeHA
@@ -77,7 +77,7 @@ def test_the_page_shows_and_presses_the_catalogue(tmp_path: Path) -> None:
 
 
 def _catalogue() -> dict:
-    from actl_home.rules import check_entry
+    from orberad_home.rules import check_entry
 
     entries = [check_entry(raw)[0] for raw in EXAMPLE["entries"]]
     assert all(entries)

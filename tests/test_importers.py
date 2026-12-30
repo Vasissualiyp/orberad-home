@@ -3,10 +3,10 @@ import sys
 
 import pytest
 
-from actl_home.errors import HomeError
-from actl_home.importers import DEFAULT_DOMAINS, MAX_FILE, from_json, from_states, read_file
-from actl_home.rules import check_entry
 from fake_ha import FakeHA
+from orberad_home.errors import HomeError
+from orberad_home.importers import DEFAULT_DOMAINS, MAX_FILE, from_json, from_states, read_file
+from orberad_home.rules import check_entry
 
 DECK = """
 pages:

@@ -1,0 +1,31 @@
+manifest = 1
+id = "home"
+name = "Home"
+version = "0.1.0"
+description = "Lights, switches, scenes and scripts of your Home Assistant, as a page and a command."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = [
+  { name = "Home Assistant", reason = "runs the actions; reached over its REST API with a long-lived token that you create", setting = "url" },
+]
+
+[uses]
+network = ["your Home Assistant at the address in the url setting (REST API, HTTP or HTTPS)"]
+files = [
+  "the token file named in the token_file setting (read for each request)",
+  "catalogue files you import or export with actl home import/export",
+]
+programs = []
+
+[entry]
+python = "actl_home:contributor"

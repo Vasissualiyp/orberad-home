@@ -1,5 +1,7 @@
 # orberad-home
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): press your Home Assistant lights, switches,
 scenes, scripts, automations and REST commands from a page and from the command line, and see their live states.
 
